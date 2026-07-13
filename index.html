@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raiz Colectiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+  <header class="site-header" id="inicio">
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+        
+        </span>
+        <span class="brand-name">Raíz Colectiva</span>
+      </a>
+ 
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#calculadora" class="btn btn-nav-cta">Donar ahora</a>
+      </nav>
+ 
+      <button class="kebab-btn" id="kebab-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span class="kebab-icon">&#9776;</span>
+      </button>
+    </div>
+  </header>
+ 
+  <main>
+ 
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Reforestación nativa desde 2026</p>
+        <h1 class="hero-title">Cada árbol cuenta.<br>Cada dato, también.</h1>
+        <p class="hero-sub">
+          Trabajamos junto a comunidades locales para restaurar bosque nativo en Argentina.
+          No solo plantamos: medimos, reportamos y mostramos el impacto exacto de cada aporte.
+        </p>
+        <div class="hero-actions">
+          <a href="#calculadora" class="btn btn-primary">Calculá tu impacto</a>
+          <a href="#nosotros" class="btn btn-ghost">Conocé el proyecto ↓</a>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>árboles plantados</dt>
+            <dd>48.200+</dd>
+          </div>
+          <div>
+            <dt>hectáreas restauradas</dt>
+            <dd>310</dd>
+          </div>
+          <div>
+            <dt>comunidades aliadas</dt>
+            <dd>14</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hero-graphic" aria-hidden="true" background-color="#f0f0f0">
+     <img src="media/logo.png" alt="arboles" class="hero-image" height="300" width="800" background-color=> >
+      </div>
+    </section>
+ 
+    <section class="about" id="nosotros">
+      <div class="about-media">
+        <div class="video-frame">
+         <iframe width="560" height="315" src="https://www.youtube.com/embed/ylpVBBTRhvw?si=av7KviipMGi1tKvb&amp;start=10" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+       
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Sobre nosotros</p>
+        <h2>Ciencia de datos aplicada a la restauración de bosques</h2>
+        <p>
+          Raíz Colectiva nació de una pregunta simple: ¿qué pasa realmente con el árbol que alguien dona?
+          Desde entonces construimos un sistema de monitoreo satelital y trabajo a campo que le pone
+          números concretos a cada hectárea recuperada.
+        </p>
+        <ul class="check-list">
+          <li>Viveros propios con especies 100% nativas</li>
+          <li>Monitoreo satelital de supervivencia de cada parcela</li>
+          <li>Reportes públicos de impacto, sin letra chica</li>
+          <li>Ingreso económico directo para comunidades locales</li>
+        </ul>
+      </div>
+    </section>
+ 
+    <section class="calculator" id="calculadora">
+      <div class="calc-intro">
+        <p class="eyebrow">Calculadora de impacto</p>
+        <h2>¿Cuánto bosque genera tu aporte?</h2>
+        <p>Elegí cómo querés calcularlo y te mostramos el impacto estimado al instante.</p>
+      </div>
+ 
+      <form class="calc-card" id="calc-form">
+        <div class="calc-toggle" role="radiogroup" aria-label="Tipo de cálculo">
+          <input type="radio" name="calc-mode" id="mode-monto" value="monto" checked>
+          <label for="mode-monto">Monto en pesos</label>
+          <input type="radio" name="calc-mode" id="mode-arboles" value="arboles">
+          <label for="mode-arboles">Cantidad de árboles</label>
+        </div>
+ 
+        <div class="calc-field">
+          <label for="calc-input" id="calc-label">Monto a donar (ARS)</label>
+          <input type="number" id="calc-input" name="calc-input" min="1" placeholder="Ej: 15000" required inputmode="numeric">
+          <p class="calc-hint" id="calc-hint">Cada árbol nativo cuesta aproximadamente $1.500 ARS.</p>
+        </div>
+ 
+        <button type="submit" class="btn btn-primary calc-submit">Calcular impacto</button>
+      </form>
+    </section>
+ 
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+        <p class="ticket-eyebrow">Comprobante de impacto</p>
+        <h3 id="modal-title">Esto es lo que vas a generar</h3>
+ 
+        <div class="ticket">
+          <div class="ticket-row">
+            <span>Árboles nativos</span>
+            <strong id="result-trees">0</strong>
+          </div>
+          <div class="ticket-row">
+            <span>CO₂ absorbido (kg / año)</span>
+            <strong id="result-co2">0</strong>
+          </div>
+          <div class="ticket-row">
+            <span>Agua utilizada primer año (L)</span>
+            <strong id="result-water">0</strong>
+          </div>
+          <div class="ticket-row total">
+            <span>Inversión estimada</span>
+            <strong id="result-amount">$0</strong>
+          </div>
+        </div>
+ 
+        <a href="#contacto" class="btn btn-primary modal-cta" id="modal-cta">Quiero donar</a>
+      </div>
+    </div>
+ 
+    <section class="contact" id="contacto">
+      <div class="contact-copy">
+        <p class="eyebrow">Formulario de contacto</p>
+        <h2>Sumate como voluntario, donante o aliado</h2>
+        <p>Contanos qué te interesa y te respondemos dentro de las 48 horas hábiles.</p>
+      </div>
+ 
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <label for="c-nombre">Nombre y apellido</label>
+          <input type="text" id="c-nombre" name="nombre" required>
+        </div>
+        <div class="form-row">
+          <label for="c-email">Correo electrónico</label>
+          <input type="email" id="c-email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label for="c-asunto">Motivo</label>
+          <select id="c-asunto" name="asunto" required>
+            <option value="" disabled selected>Elegí una opción</option>
+            <option value="donacion">Quiero donar</option>
+            <option value="voluntariado">Quiero ser voluntario/a</option>
+            <option value="alianza">Propuesta de alianza</option>
+            <option value="prensa">Consulta de prensa</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="c-mensaje">Mensaje</label>
+          <textarea id="c-mensaje" name="mensaje" rows="4" required></textarea>
+        </div>
+        <div class="form-row form-checkbox">
+          <input type="checkbox" id="c-privacidad" name="privacidad" required>
+          <label for="c-privacidad">Acepto la política de privacidad</label>
+        </div>
+ 
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+ 
+  </main>
+ 
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none">
+            <path d="M15 28V14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15 14C15 14 6 13 6 5C13.5 5 15 12 15 12C15 12 16.5 5 24 5C24 13 15 14 15 14Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <p>Raíz Colectiva restaura bosque nativo y mide cada resultado, hectárea por hectárea.</p>
+      </div>
+ 
+      <nav class="footer-sitemap" aria-label="Mapa del sitio">
+        <h3>Mapa del sitio</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#calculadora">Calculadora de impacto</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+ 
+      <div class="footer-contact">
+        <h3>Contacto</h3>
+        <ul>
+          <li>hola@raizcolectiva.org</li>
+          <li>+54 11 5555-0192</li>
+          <li>Buenos Aires, Argentina</li>
+        </ul>
+      </div>
+ 
+      <div class="footer-social">
+        <h3>Redes</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+ 
+    <div class="footer-bottom">
+      <p>&copy; 2026 Raíz Colectiva. Todos los derechos reservados.</p>
+      <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">↑ Volver arriba</button>
+    </div>
+  </footer>
+ 
+  <script src="script.js"></script>
+
+</body>
+</html>
